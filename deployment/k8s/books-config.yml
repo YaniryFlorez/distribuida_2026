@@ -1,0 +1,22 @@
+# 7.2 del enunciado: valores NO sensibles de conexión, compartidos por los 3 microservicios backend.
+# Se guardan ambos nombres de variable (Quarkus y Spring) porque los 3 servicios comparten este
+# mismo ConfigMap vía envFrom; cada framework solo lee las variables que reconoce.
+
+# namespace: books-app para minikube
+# namespace: edlithvinueza-dev (tu usuario para openshift)
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: books-config
+  namespace: edlithvinueza-dev
+data:
+  QUARKUS_DATASOURCE_JDBC_URL: "jdbc:postgresql://postgres:5432/books-db"
+  SPRING_DATASOURCE_URL: "jdbc:postgresql://postgres:5432/books-db"
+
+  QUARKUS_HTTP_PORT: "8080"
+  SERVER_PORT: "8080"
+
+  CONSUL_HOST: "consul"
+  CONSUL_PORT: "8500"
+
+  QUARKUS_FLYWAY_MIGRATE_AT_START: "true"

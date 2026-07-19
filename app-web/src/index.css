@@ -1,0 +1,71 @@
+/* Tipografía: serif de "portada de libro" para títulos + serif clásica para texto,
+   buscando una sensación de biblioteca / lectura impresa. Si no hay internet, cae
+   a Georgia/serif del sistema sin romper nada. */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+  /* Paleta "biblioteca" */
+  --color-primary: #1e3a5f;
+  --color-primary-dark: #142943;
+  --color-secondary: #8b5e3c;
+  --color-secondary-dark: #6e4a2f;
+  --color-bg: #f5f1e8;
+  --color-surface: #fbf7ef;
+  --color-text: #2d2d2d;
+  --color-text-muted: #6b6358;
+  --color-border: #ddd0b8;
+  --color-accent: #d4a373;
+  --color-accent-dark: #c08c57;
+  --color-danger: #a1442e;
+  --color-danger-bg: #f3ddd6;
+  --color-danger-dark: #832f1c;
+
+  --font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', serif;
+
+  --shadow: 0 4px 14px rgba(30, 58, 95, 0.12);
+
+  font: 16px/1.6 var(--font-body);
+  color-scheme: light;
+  color: var(--color-text);
+  background: var(--color-bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+#root {
+  max-width: 1180px;
+  margin: 0 auto;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin: 0 0 8px;
+}
+
+a {
+  color: var(--color-secondary);
+}
+
+a:hover {
+  color: var(--color-secondary-dark);
+}

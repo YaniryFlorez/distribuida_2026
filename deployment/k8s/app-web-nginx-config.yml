@@ -1,0 +1,66 @@
+# namespace: books-app para minikube
+# namespace: edlithvinueza-dev (tu usuario para openshift)
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-web-nginx-config
+  namespace: edlithvinueza-dev
+data:
+  nginx.conf: |
+    pid /tmp/nginx.pid;
+
+    events {
+        worker_connections 1024;
+    }
+
+    http {
+        include       /etc/nginx/mime.types;
+        default_type  application/octet-stream;
+
+        # Writable temporary directories for unprivileged user execution in OpenShift
+        client_body_temp_path /tmp/client_temp;
+        proxy_temp_path       /tmp/proxy_temp_path;
+        fastcgi_temp_path     /tmp/fastcgi_temp;
+        uwsgi_temp_path       /tmp/uwsgi_temp;
+        scgi_temp_path        /tmp/scgi_temp;
+
+        # Kubernetes Service DNS names (namespace edlithvinueza-dev)
+        upstream app_authors {
+            server app-authors:8080;
+        }
+
+        upstream app_books {
+            server app-books:8080;
+        }
+
+        upstream app_customers {
+            server app-customers:8080;
+        }
+
+        server {
+            listen 8080;
+
+            root /usr/share/nginx/html;
+            index index.html;
+
+            # SPA support: route all traffic to index.html
+            location / {
+                try_files $uri $uri/ /index.html;
+            }
+
+            location /app-authors/ {
+                proxy_pass http://app_authors/;
+                proxy_set_header Host $host;
+            }
+
+            location /app-books/ {
+                proxy_pass http://app_books/;
+                proxy_set_header Host $host;
+            }
+
+            location /app-customers/ {
+                proxy_pass http://app_customers/;
+                proxy_set_header Host $host;
+            }
+        }
+    }

@@ -1,0 +1,61 @@
+# namespace: books-app para minikube
+# namespace: edlithvinueza-dev (tu usuario para openshift)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-customers
+  namespace: edlithvinueza-dev
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: app-customers
+  template:
+    metadata:
+      labels:
+        app: app-customers
+    spec:
+      containers:
+        - name: app-customers
+          image: leonardodavidry/app-customers:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: books-config
+            - secretRef:
+                name: books-secret
+          startupProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            failureThreshold: 30
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080
+            periodSeconds: 10
+          resources:
+            requests:
+              memory: "384Mi"
+              cpu: "350m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: app-customers
+  namespace: edlithvinueza-dev
+spec:
+  type: ClusterIP
+  selector:
+    app: app-customers
+  ports:
+    - port: 8080
+      targetPort: 8080
